@@ -16,13 +16,13 @@
 
 ```python
 import asyncio
-import algo_async_api as api
+from algo_async_api.algo_api import AsyncSession as api
 
 login = "Ваш Логин"
 password = "Ваш Пароль"
 
 async def main():
-    session = await api.AsyncSession.create(login, password)
+    session = await api.create(login, password)
     check = await session.my_profile()
     print(check.first_name)
     print(check.last_name)
@@ -31,3 +31,14 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 ```
+
+## Разбор Быстрого Старта
+### import
+```python
+import asyncio
+import algo_async_api as api
+```
+**В Данном отрывке мы Импортируем 2 Библиотеки**
+Библиотека Asyncio для запуска Функции `async def main()`
+А также мы импортируем algo_async_api как api для более удобного взаимодействия.
+После того как мы сделали `from algo_async_api.algo_api import AsyncSession as api` Теперь Мы можем использовать вместо данного метода `algo_async_api.AsyncSession.func` более краткий и удобный в понимании `api.func`
