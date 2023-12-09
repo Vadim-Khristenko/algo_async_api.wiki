@@ -80,3 +80,62 @@ await session.close()
 **Here, we close the session, and the code ends.**
 
 ***
+
+## Full Method: `algo_async_api.algo_api.AsyncSession` | Short Method: `api`
+
+### Input Arguments:
+
+| Name | Type | Description |
+|-----|-----|-----|
+| `login` | `str` | Your login on the Algoritmika platform. |
+| `password` | `str` | Your password on the Algoritmika platform. |
+
+### Attributes:
+
+| Name | Type | Description |
+|-----|-----|-----|
+| `login_name` | `str` | The last login on the Algoritmika platform. |
+| `password` | `str` | The last password on the Algoritmika platform. |
+| `id` | `int` / `None` | User ID on the platform.<br>`None` if you are not logged in. |
+| `session` | `aiohttp.ClientSession()` / `None` | User session on the platform.<br>`None` if you are not logged in. |
+> Changing the login or password directly will keep you on the same account you logged into. That is, if you change the login or password during code execution.
+
+### Available Methods | Functions:
+
+#### `create(login: str, password: str)`
+**Performs authorization on the Algoritmika platform.**
+
+> If you are already logged into the account, it will raise an `AsyncAlreadyLoggedIn` error.
+
+You can call the function in several ways:
+
+```python
+# Simple Way
+import asyncio
+from algo_async_api.algo_api import AsyncSession as api
+
+login = "Your Login"
+password = "Your Password"
+
+async def main():
+    session = await api.create(login, password)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+```python
+# Complex Way
+import asyncio
+import algo_async_api
+
+login = "Your Login"
+password = "Your Password"
+
+async def main():
+    session = await algo_async_api.algo_api.AsyncSession.create(login, password)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+***
