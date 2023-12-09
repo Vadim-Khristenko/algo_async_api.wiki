@@ -5,3 +5,29 @@
 ***
 
 # Документация на Русском Языке для Algo Async Api
+
+> Внимание: Описание Атрибутов, Получаемых через HTTP-Запросы Создаются Авторами Библиотеки и могут не являться Истинными!
+
+> Если вы - Куратор, Учитель, Программист или кто-то ещё, кто работал над REST API Algoritmika и увидели несостыковку или неправильное обозначение, или хотите просто дополнить Документацию Создайте здесь тогда ваше сообщение: [Create Message](https://github.com/Vadim-Khristenko/algo_async_api/issues/new)
+
+> Название Некоторых Атрибутов может быть Помечено, как: `NF` - Это означает что название не точное или не существует.
+
+## Быстрый Старт.
+
+```python
+import asyncio
+import algo_async_api as api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await api.AsyncSession.create(login, password)
+    check = await session.my_profile()
+    print(check.first_name)
+    print(check.last_name)
+    await session.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
