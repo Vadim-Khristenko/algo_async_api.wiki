@@ -91,7 +91,7 @@ await session.close()
 
 ***
 
-## Полный метод: `algo_async_api.algo_api.AsyncSession.create` | Краткий метод: `api.create`
+## Полный метод: `algo_async_api.algo_api.AsyncSession` | Краткий метод: `api`
 
 ### Входные Аргументы:
 
