@@ -48,3 +48,21 @@ import algo_async_api as api
 А также мы импортируем AsyncSession из algo_async_api.algo_api как api для более удобного взаимодействия.
 
 После того как мы сделали `from algo_async_api.algo_api import AsyncSession as api` Теперь Мы можем использовать вместо данного метода `algo_async_api.AsyncSession.func` более краткий и удобный в понимании `api.func`
+
+### Переменные
+
+```python
+login = "Ваш Логин"
+password = "Ваш Пароль"
+```
+
+**В Данном Отрывке кода Мы устанавливаем значение Вашего Логина и Пароля для Авторизации на algoritmika.org**
+
+```python
+session = await api.create(login, password)
+check = await session.my_profile()
+```
+
+**Здесь мы Создаём Сессию которую Далее мы будем использовать для Взаимодействия с Алгоритмикой. После того, как мы создали объект `session` мы создаём объект `check`, который получит Информацию о Профиле Аккаунта через который мы вошли при помощи функции `my_profile`.**
+
+> Заметьте Мы используем не просто функцию `my_profile`, а используем `await session.my_profile`!
