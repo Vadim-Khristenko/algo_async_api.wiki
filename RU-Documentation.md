@@ -104,5 +104,42 @@ await session.close()
 | `session` | `aiohttp.ClientSession()` / `None` | Сессия пользователя на платформе.<br>`None`, если вы не вошли в систему. |
 > При изменении логина или пароля напрямую вы останетесь на том же аккаунте, на который входили. То, есть если измените Логин или Пароль во время выполнения кода.
 
+### Доступные Методы | Функции:
 
+#### `create(login: str, password: str)`
+**Выполняет Авторизацию на Платформе Algoritmika.**
+
+> Если вы уже вошли в аккаунт, поднимет ошибку `AsyncAlreadyLoggedIn`.
+
+Вызвать Функцию можно несколькими способами:
+
+```python
+# Простой Способ
+import asyncio
+from algo_async_api.algo_api import AsyncSession as api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await api.create(login, password)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+```python
+# Сложный Способ
+import asyncio
+import algo_async_api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await algo_async_api.algo_api.AsyncSession.create(login, password)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
 ***
