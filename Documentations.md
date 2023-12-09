@@ -33,12 +33,18 @@ if __name__ == "__main__":
 ```
 
 ## Разбор Быстрого Старта
+
 ### import
+
 ```python
 import asyncio
 import algo_async_api as api
 ```
+
 **В Данном отрывке мы Импортируем 2 Библиотеки**
+
 Библиотека Asyncio для запуска Функции `async def main()`
-А также мы импортируем algo_async_api как api для более удобного взаимодействия.
+
+А также мы импортируем AsyncSession из algo_async_api.algo_api как api для более удобного взаимодействия.
+
 После того как мы сделали `from algo_async_api.algo_api import AsyncSession as api` Теперь Мы можем использовать вместо данного метода `algo_async_api.AsyncSession.func` более краткий и удобный в понимании `api.func`
