@@ -143,3 +143,43 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 ***
+
+#### `close()`
+
+Выходит из аккаунта и завершает сессию.
+
+Для повторного входа в систему необходимо вызвать `create()`.
+
+Вызвать Функцию можно несколькими способами:
+
+```python
+# Простой Способ
+import asyncio
+from algo_async_api.algo_api import AsyncSession as api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await api.create(login, password)
+    await session.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+```python
+# Сложный Способ
+import asyncio
+import algo_async_api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await algo_async_api.algo_api.AsyncSession.create(login, password)
+    await session.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
