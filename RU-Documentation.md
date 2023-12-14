@@ -183,3 +183,51 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 ```
+***
+
+#### `my_profile()`
+
+Возвращает полную информацию профиля с Аккаунта под которым вы вошли
+пользователя как объект класса `SelfProfile`.
+
+> Если вы не вошли в аккаунт, поднимет ошибку `AsyncSessionClosed`.
+
+Вызвать Функцию можно несколькими способами:
+
+```python
+# Простой Способ
+import asyncio
+from algo_async_api.algo_api import AsyncSession as api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await api.create(login, password)
+    my_algo_profile = await session.my_profile()
+    print(check.first_name)
+    print(check.last_name)
+    await session.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+```python
+# Сложный Способ
+import asyncio
+import algo_async_api
+
+login = "Ваш Логин"
+password = "Ваш Пароль"
+
+async def main():
+    session = await algo_async_api.algo_api.AsyncSession.create(login, password)
+    my_algo_profile = await session.my_profile()
+    print(check.first_name)
+    print(check.last_name)
+    await session.close()
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
